@@ -42,11 +42,14 @@ describe("direction colours", () => {
   for (const palette of ["red-green", "blue-orange"] as DirectionPalette[]) {
     for (const dir of ["up", "down"] as Direction[]) {
       test(`${palette} ${dir} meets 4.5:1 on light surfaces`, () => {
+        // The shade itself, or the fallback of the token it is written in.
         const light = encodeDirection(dir, palette)
           .className.split(/\s+/)
-          .find((c) => /^text-[a-z]+-\d{3}$/.test(c));
+          .map((c) => /^text-(?:\[color:var\(--fancy-[\w-]+,var\(--color-([a-z]+-\d{3})\)\)\]|([a-z]+-\d{3}))$/.exec(c))
+          .map((m) => m?.[1] ?? m?.[2])
+          .find(Boolean);
         expect(light).toBeDefined();
-        const hex = HEX[light!.slice("text-".length)];
+        const hex = HEX[light!];
         expect(hex, `unknown shade ${light}`).toBeDefined();
         for (const bg of SURFACES) expect(contrast(hex!, bg)).toBeGreaterThanOrEqual(4.5);
       });

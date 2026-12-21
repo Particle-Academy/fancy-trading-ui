@@ -182,7 +182,7 @@ function BookSide({
             <Table.Cell className="px-1 py-0.5 text-right text-xs">{p.size}</Table.Cell>
             <Table.Cell
               data-cumulative={p.cumulative}
-              className="px-1 py-0.5 text-right text-xs text-secondary-500"
+              className="px-1 py-0.5 text-right text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
             >
               {p.cumulative}
             </Table.Cell>
@@ -272,7 +272,7 @@ export function DepthChart({
               <span
                 aria-hidden="true"
                 style={{ width: `${pct(p.cumulative)}%` }}
-                className="inline-block h-2 bg-secondary-400/50"
+                className="inline-block h-2 bg-[color:var(--fancy-p-neutral-400,var(--color-secondary-400))]/50"
               />
               <span className="w-16 text-right tabular-nums">
                 {formatPrice(parseDecimal(p.price, instrument.priceExp), instrument.priceDisplay)}
@@ -298,7 +298,7 @@ export function DepthChart({
               <span
                 aria-hidden="true"
                 style={{ width: `${pct(p.cumulative)}%` }}
-                className="inline-block h-2 bg-secondary-400/50"
+                className="inline-block h-2 bg-[color:var(--fancy-p-neutral-400,var(--color-secondary-400))]/50"
               />
               <span className="tabular-nums">{p.cumulative}</span>
             </div>
@@ -306,7 +306,7 @@ export function DepthChart({
         </div>
       </div>
 
-      <p className="px-2 pb-2 text-[0.6875rem] text-secondary-500">
+      <p className="px-2 pb-2 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
         Cumulative size outward from the mid. Read it as market impact — what would fill sweeping
         to a price — not as a measure of how deep the market is.
         {max.v === 0n ? "" : ` Deepest visible level: ${formatDecimal(max)}.`}

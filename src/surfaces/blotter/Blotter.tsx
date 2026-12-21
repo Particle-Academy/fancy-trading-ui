@@ -113,7 +113,7 @@ export function OrdersTable({
           <Button
             data-fancy-trading-cancel-all=""
             size="xs"
-            color="red"
+            color="danger"
             disabled={!oneClick.allowed || working.length === 0}
             onClick={() =>
               needsConfirmation("cancel-all", confirmations, origin)
@@ -185,7 +185,7 @@ export function OrdersTable({
                       </p>
                     ) : null}
                   </Table.Cell>
-                  <Table.Cell className="text-[0.6875rem] text-secondary-500">
+                  <Table.Cell className="text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
                     <span title="Client order id — the only handle that exists between 'sent' and 'acknowledged'">
                       {o.clientOrderId}
                     </span>
@@ -237,23 +237,23 @@ function isTerminal(state: string): boolean {
   return ["filled", "canceled", "rejected", "expired", "replaced"].includes(state);
 }
 
-function stateColour(state: string): "green" | "red" | "amber" | "zinc" | "blue" {
+function stateColour(state: string): "success" | "danger" | "warning" | "zinc" | "info" {
   switch (state) {
     case "filled":
-      return "green";
+      return "success";
     // Deliberately different colours: "you successfully cancelled" and "the
     // exchange rejected you" are not the same news (§12.3).
     case "rejected":
-      return "red";
+      return "danger";
     case "canceled":
       return "zinc";
     case "accepted":
     case "cancelRequested":
     case "replaceRequested":
     case "pending":
-      return "amber";
+      return "warning";
     default:
-      return "blue";
+      return "info";
   }
 }
 
@@ -390,7 +390,7 @@ export function FillsTable({
         </Table>
       )}
 
-      <p className="px-2 py-1 text-[0.6875rem] text-secondary-500">
+      <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
         Fills are append-only. A bust or a correction adds a record; it never removes the original,
         because a quietly deleted fill changes P&amp;L history with nothing on screen to say why.
       </p>
@@ -465,7 +465,7 @@ export function PositionsTable({
           <Button
             data-fancy-trading-flatten=""
             size="xs"
-            color="red"
+            color="danger"
             disabled={!oneClick.allowed || open.length === 0}
             onClick={() => ask("flatten")}
           >
@@ -516,7 +516,7 @@ export function PositionsTable({
                     className="tabular-nums"
                   >
                     {p.avgPrice ?? "—"}
-                    <span className="ml-1 text-[0.625rem] uppercase text-secondary-500">
+                    <span className="ml-1 text-[0.625rem] uppercase text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
                       {p.avgPriceSource === "calculated" ? "calc" : "broker"}
                     </span>
                   </Table.Cell>
@@ -532,7 +532,7 @@ export function PositionsTable({
                     {p.openTradeEquity !== undefined ? (
                       <span
                         data-fancy-trading-open-trade-equity=""
-                        className="ml-1 text-[0.625rem] text-secondary-500"
+                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
                         title="Open trade equity. Futures are marked to market in CASH every day and the basis resets to the settlement price, so this is not the same number as unrealised P&L carried across days."
                       >
                         OTE {p.openTradeEquity}
@@ -545,7 +545,7 @@ export function PositionsTable({
                     {p.marginMode ? (
                       <span
                         data-fancy-trading-margin-mode={p.marginMode}
-                        className="ml-1 text-[0.625rem] text-secondary-500"
+                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
                         title={
                           p.marginMode === "cross"
                             ? "CROSS margin: this is a property of the ACCOUNT and moves whenever any other position moves."
@@ -559,7 +559,7 @@ export function PositionsTable({
                       <Badge
                         data-fancy-trading-cushion={p.marginCushion}
                         size="sm"
-                        color={p.marginCushion === "liquidationImminent" ? "red" : "amber"}
+                        color={p.marginCushion === "liquidationImminent" ? "danger" : "warning"}
                         className="ml-1"
                       >
                         {CUSHION_LABEL[p.marginCushion]}
@@ -581,7 +581,7 @@ export function PositionsTable({
                       <Button
                         data-fancy-trading-reverse={p.symbol}
                         size="xs"
-                        color="red"
+                        color="danger"
                         disabled={!oneClick.allowed || p.qty === "0"}
                         onClick={() => ask("reverse", p.symbol)}
                       >
@@ -597,7 +597,7 @@ export function PositionsTable({
       )}
 
       {positions.some((p) => p.marginCushion && p.marginCushion !== "ok") ? (
-        <p className="px-2 py-1 text-[0.6875rem] text-secondary-500">
+        <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
           A margin cushion warning is not a guarantee of one: in a fast move positions can be
           liquidated without a warning appearing first.
         </p>

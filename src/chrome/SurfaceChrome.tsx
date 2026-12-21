@@ -91,7 +91,7 @@ export function SurfaceChrome({
     >
       <header
         data-fancy-trading-chrome=""
-        className="flex items-center gap-2 border-b border-secondary-200 px-2 py-1 dark:border-secondary-800"
+        className="flex items-center gap-2 border-b border-[color:var(--fancy-border,var(--color-secondary-200))] px-2 py-1 dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]"
       >
         <ModeMarker mode={mode} />
 
@@ -103,7 +103,7 @@ export function SurfaceChrome({
 
         <Badge
           data-fancy-trading-liveness={liveness.state}
-          color={degraded ? "amber" : "green"}
+          color={degraded ? "warning" : "success"}
           variant={degraded ? "solid" : "soft"}
           size="sm"
           dot
@@ -128,19 +128,19 @@ export function SurfaceChrome({
           // and dropped silently is the worst pair, so the handle goes on an
           // element that keeps it. Filed against react-fancy.
           <div key={`${candidate.kind}-${i}`} data-fancy-trading-break={candidate.kind} className="m-2">
-            <Callout color="red">
+            <Callout color="danger">
               <p className="text-sm font-medium">{describeBreak(candidate)}</p>
             </Callout>
           </div>
         ))}
 
         {!reconciled.allowed && reconciled.reason ? (
-          <p className="mx-2 text-xs text-red-700 dark:text-red-400">{reconciled.reason}</p>
+          <p className="mx-2 text-xs text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:text-[color:var(--fancy-p-danger-400,var(--color-red-400))]">{reconciled.reason}</p>
         ) : null}
 
         {degraded && (
           <div data-fancy-trading-degraded={liveness.state} className="m-2">
-            <Callout color="amber">
+            <Callout color="warning">
               <p className="text-sm">{livenessSummary(liveness)}</p>
               {!oneClick.allowed && oneClick.reason ? (
                 <p className="mt-1 text-xs opacity-80">{oneClick.reason}</p>

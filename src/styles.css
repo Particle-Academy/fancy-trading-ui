@@ -69,13 +69,13 @@
    design, and the right place for it. The badge beside it carries the words, so
    this is never the only encoding. */
 [data-fancy-trading-position][data-cushion="warning"] {
-  background-color: rgb(250 204 21 / 0.12);
+  background-color: color-mix(in srgb, var(--fancy-p-warning-400, rgb(250 204 21)) 12%, transparent);
 }
 [data-fancy-trading-position][data-cushion="depleted"] {
-  background-color: rgb(249 115 22 / 0.16);
+  background-color: color-mix(in srgb, var(--fancy-p-warning-600, rgb(249 115 22)) 16%, transparent);
 }
 [data-fancy-trading-position][data-cushion="liquidationImminent"] {
-  background-color: rgb(239 68 68 / 0.18);
+  background-color: color-mix(in srgb, var(--fancy-p-danger-500, rgb(239 68 68)) 18%, transparent);
 }
 
 /* The chart's container must have a height before lightweight-charts measures

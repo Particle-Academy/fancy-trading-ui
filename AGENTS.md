@@ -23,10 +23,15 @@ import "@particle-academy/react-fancy/styles.css";
 import "@particle-academy/fancy-trading-ui/styles.css";
 ```
 
-- **Peers:** `react ^19`, `react-dom ^19`, `@particle-academy/react-fancy >=5.20.0`,
+- **Peers:** `react ^19`, `react-dom ^19`, `@particle-academy/react-fancy >=6.33.0 <7.0.0`,
   `@particle-academy/fancy-trading`. Optional: `lightweight-charts >=5.2 <6`
   (only for `/chart`), `@particle-academy/fancy-auto-common`, `tailwindcss ^4`.
 - `dependencies` is empty.
+- **Theming:** the surfaces read the kit's `--fancy-*` tokens. So does
+  `<TradingChart>` with `theme="light"` (the default) or `"dark"`: it repaints
+  when a token, theme pack or page mode changes. A `ChartTheme` object is used as
+  given. The mode marker and the `blue-orange` direction palette never follow a
+  theme.
 
 ## Find it on the Fancy MCP server
 

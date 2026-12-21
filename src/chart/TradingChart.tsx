@@ -47,6 +47,7 @@ import {
   type ChartTheme,
   type SessionDecorations,
 } from "./engine.ts";
+import { DARK_TOKENS, LIGHT_TOKENS, resolveChartTheme, watchThemeTokens } from "./theme-tokens.ts";
 
 /**
  * Resolve the options the engine is created with.
@@ -187,6 +188,17 @@ export function TradingChart(props: TradingChartProps) {
   const [engineError, setEngineError] = useState<string | null>(null);
 
   const options = resolveChartOptions(props);
+  // The theme as painted: the built-in one with the kit's `--fancy-*` tokens in
+  // scope at the chart applied. A theme object is the host's own and is left be.
+  const paintedRef = useRef("");
+  const paint = (container: Element): ChartTheme => {
+    const theme =
+      typeof props.theme === "object"
+        ? props.theme
+        : resolveChartTheme(options.theme, props.theme === "dark" ? DARK_TOKENS : LIGHT_TOKENS, container);
+    paintedRef.current = JSON.stringify(theme);
+    return theme;
+  };
   const showExtended = props.showExtendedHours ?? Boolean(calendar);
 
   const windowed = useMemo(() => windowBars(bars, maxBars), [bars, maxBars]);
@@ -261,7 +273,7 @@ export function TradingChart(props: TradingChartProps) {
       engineRef.current = createChartEngine({
         container: containerRef.current,
         attributionLogo: options.attributionLogo,
-        theme: options.theme,
+        theme: paint(containerRef.current),
         showVolume: options.showVolume,
         onVisibleRangeChange: props.onVisibleRangeChange,
         onCrosshair: props.onCrosshair,
@@ -300,8 +312,18 @@ export function TradingChart(props: TradingChartProps) {
   }, [heatmap]);
 
   useEffect(() => {
-    engineRef.current?.setTheme(options.theme);
-  }, [options.theme]);
+    const container = containerRef.current;
+    if (!renderable || !container) return;
+    const repaint = () => {
+      const before = paintedRef.current;
+      const theme = paint(container);
+      if (paintedRef.current !== before) engineRef.current?.setTheme(theme);
+    };
+    repaint();
+    // A canvas does not restyle itself when a theme pack or the page's mode changes.
+    return watchThemeTokens(container, repaint);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `paint` reads only options.theme
+  }, [renderable, options.theme]);
 
   useEffect(() => {
     engineRef.current?.setAttributionLogo(options.attributionLogo);
@@ -364,7 +386,7 @@ export function TradingChart(props: TradingChartProps) {
               data-profile-total={profile.total}
               data-profile-session={profileSession ?? ""}
               size="sm"
-              color={profile.approximate ? "amber" : "zinc"}
+              color={profile.approximate ? "warning" : "zinc"}
               variant="outline"
               title={
                 profileSession

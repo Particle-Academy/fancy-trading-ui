@@ -167,7 +167,7 @@ export function WatchList({
                     {r.limitation ? (
                       <span
                         data-fancy-trading-watch-limited={r.symbol}
-                        className="text-[0.625rem] text-secondary-500"
+                        className="text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
                         title={r.limitation.detail}
                       >
                         {r.limitation.withheld} withheld

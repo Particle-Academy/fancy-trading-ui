@@ -238,7 +238,7 @@ export function Alerts({
                     {FIELDS.find((f) => f.value === a.field)?.label ?? a.field}{" "}
                     {OPS.find((o) => o.value === a.op)?.label ?? a.op} {a.value}
                     {a.note ? (
-                      <span className="ml-1 text-[0.6875rem] text-secondary-500">— {a.note}</span>
+                      <span className="ml-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">— {a.note}</span>
                     ) : null}
                   </Table.Cell>
                   <Table.Cell className="tabular-nums">
@@ -288,7 +288,7 @@ export function Alerts({
           </Table>
         )}
 
-        <p className="text-[0.6875rem] text-secondary-500">
+        <p className="text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
           An alert tells you when a condition you wrote became true. It is not a recommendation, and
           nothing here suggests a level.
         </p>

@@ -271,7 +271,7 @@ export function PriceLadder(props: PriceLadderProps) {
 
         {refusal ? (
           <div data-fancy-trading-ladder-refusal="" className="m-2">
-            <Callout color="red">
+            <Callout color="danger">
               <p className="text-sm">{refusal}</p>
             </Callout>
           </div>
@@ -300,7 +300,7 @@ export function PriceLadder(props: PriceLadderProps) {
                   key={r.displayPrice}
                   data-fancy-trading-ladder-row={r.displayPrice}
                   onMouseUp={() => dropOn(r.displayPrice)}
-                  className="border-b border-secondary-100 dark:border-secondary-800"
+                  className="border-b border-[color:var(--fancy-border,var(--color-secondary-100))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]"
                 >
                   {COLUMNS.map((column) => (
                     <Table.Cell
@@ -324,7 +324,7 @@ export function PriceLadder(props: PriceLadderProps) {
                             <span
                               data-fancy-trading-ladder-position=""
                               title={`Position ${position!.qty} at ${position!.avgPrice} (${position!.avgPriceSource ?? "service"}-provided average)`}
-                              className="ml-1 rounded bg-secondary-200 px-1 dark:bg-secondary-700"
+                              className="ml-1 rounded bg-[color:var(--fancy-surface-muted,var(--color-secondary-200))] px-1 dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-700))]"
                             >
                               {position!.qty}
                             </span>
@@ -359,7 +359,7 @@ export function PriceLadder(props: PriceLadderProps) {
                                 key={`p-${o.clientOrderId}`}
                                 data-fancy-trading-ladder-pending={o.clientOrderId}
                                 title="Requested, not confirmed by the venue"
-                                className="rounded border border-dashed border-secondary-400 px-1 opacity-70"
+                                className="rounded border border-dashed border-[color:var(--fancy-border-strong,var(--color-secondary-400))] dark:border-[color:var(--fancy-border-strong-dark,var(--color-secondary-400))] px-1 opacity-70"
                               >
                                 → {o.pendingPrice} (not confirmed)
                               </span>

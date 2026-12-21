@@ -50,14 +50,14 @@ const TONE: Record<Direction, DirectionEncoding["tone"]> = {
 // tests/direction-contrast.test.ts measures every light shade used here.
 const COLOURS: Record<DirectionPalette, Record<Direction, string>> = {
   "red-green": {
-    up: "text-green-800 dark:text-green-400",
-    down: "text-red-700 dark:text-red-400",
-    flat: "text-secondary-500",
+    up: "text-[color:var(--fancy-p-success-800,var(--color-green-800))] dark:text-[color:var(--fancy-p-success-400,var(--color-green-400))]",
+    down: "text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:text-[color:var(--fancy-p-danger-400,var(--color-red-400))]",
+    flat: "text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]",
   },
   "blue-orange": {
     up: "text-sky-700 dark:text-sky-400",
     down: "text-orange-700 dark:text-orange-400",
-    flat: "text-secondary-500",
+    flat: "text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]",
   },
   monochrome: { up: "", down: "", flat: "" },
 };

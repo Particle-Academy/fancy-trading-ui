@@ -10,14 +10,24 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-21
+
 ### Security
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 
 - Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged.
 
+### Added
+
+- **`<TradingChart>` follows the kit's `--fancy-*` tokens.** With `theme="light"` or `"dark"`, the background, text, grid, up / down, shading, halt bands, profile and heatmap colours are read from the tokens in scope at the chart, and repainted when a token, a theme pack or the page's mode changes. With no token set the chart is painted exactly as before. A `ChartTheme` object is used as given.
+
 ### Changed
 
+- **The surfaces read the kit's `--fancy-*` tokens.** Muted text, borders, the approval panel, gain / loss text, cushion tints and depth bars were fixed Tailwind colours a theme pack could not reach. Each keeps its old colour as the fallback. **Nothing to do.**
+- **Built-in colour props are react-fancy intents:** `danger` for loss, error and sell, `success` for live, filled and buy, `warning` for attention, `info` for information. **One visible change:** the live badge, a filled order's badge, the Buy button and the order-approval button were Tailwind green and are now emerald, react-fancy's success hue. The other intents paint the same colour as before. Neutral (`zinc`) badges and the "withheld" notice are unchanged and do not follow a theme, because react-fancy has no neutral intent.
+- **BREAKING: requires react-fancy 6.33.0 or newer** (`>=6.33.0 <7.0.0`, was `>=5.20.0`), the release that added those intents. **To do:** update `@particle-academy/react-fancy` with this package.
+- The mode marker does not follow a theme, on purpose: its colours are forced so live can never be made to look like simulation. The colour-blind-safe `blue-orange` palette is fixed too.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
@@ -28,6 +38,7 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ### Fixed
 
+- **Changing the chart's `theme` recolours the volume bars and the axis borders.** Both kept the old theme's colours until new data arrived or the chart was remounted. Nothing to do.
 - **Docs:** the README said MCP bridges for these surfaces live in `agent-integrations` and described `readState()` as if a surface provided it. No trading bridge exists anywhere yet, and `readState()` is a method of the `TradingSurfaceAdapter` interface that nothing implements. The section now says so, and names what does ship: the interface and the `surfaceSnapshot` / `surfaceCapabilities` / `proposeAction` helpers. Docs only; nothing to do.
 
 ## [0.1.1] — 2026-11-13

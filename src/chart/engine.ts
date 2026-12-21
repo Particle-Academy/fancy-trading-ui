@@ -204,6 +204,15 @@ export function createChartEngine(options: ChartEngineOptions): ChartEngine {
     );
   }
 
+  // The volume bars carry their colour in the data, so a theme change has to
+  // write them again: applying options alone left them in the old theme.
+  let volumeBars: Bar[] = [];
+  const toVolume = (bar: Bar) => ({
+    time: bar.time as UTCTimestamp,
+    value: Number(bar.volume ?? "0"),
+    color: Number(bar.close) >= Number(bar.open) ? theme.up : theme.down,
+  });
+
   const decorations = new DecorationsPrimitive(() => theme);
   const overlays = new OverlayPrimitive(() => theme);
   const markers = new MarkersPrimitive(() => theme);
@@ -235,21 +244,14 @@ export function createChartEngine(options: ChartEngineOptions): ChartEngine {
   return {
     setBars(bars) {
       candles.setData(bars.map(toCandle));
-      volume?.setData(
-        bars.map((b) => ({
-          time: b.time as UTCTimestamp,
-          value: Number(b.volume ?? "0"),
-          color: Number(b.close) >= Number(b.open) ? theme.up : theme.down,
-        })),
-      );
+      volumeBars = [...bars];
+      volume?.setData(volumeBars.map(toVolume));
     },
     updateBar(bar) {
       candles.update(toCandle(bar));
-      volume?.update({
-        time: bar.time as UTCTimestamp,
-        value: Number(bar.volume ?? "0"),
-        color: Number(bar.close) >= Number(bar.open) ? theme.up : theme.down,
-      });
+      if (volumeBars[volumeBars.length - 1]?.time === bar.time) volumeBars.pop();
+      volumeBars.push(bar);
+      volume?.update(toVolume(bar));
     },
     setOverlays(state) {
       overlays.setDrawings(state.drawings);
@@ -270,6 +272,8 @@ export function createChartEngine(options: ChartEngineOptions): ChartEngine {
       chart.applyOptions({
         layout: { background: { color: next.background }, textColor: next.text },
         grid: { vertLines: { color: next.grid }, horzLines: { color: next.grid } },
+        timeScale: { borderColor: next.grid },
+        rightPriceScale: { borderColor: next.grid },
       });
       candles.applyOptions({
         upColor: next.up,
@@ -279,6 +283,7 @@ export function createChartEngine(options: ChartEngineOptions): ChartEngine {
         wickUpColor: next.up,
         wickDownColor: next.down,
       });
+      volume?.setData(volumeBars.map(toVolume));
     },
     setAttributionLogo(on) {
       chart.applyOptions({ layout: { attributionLogo: on } });

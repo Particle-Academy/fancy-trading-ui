@@ -95,10 +95,10 @@ export function ConfirmAggregate({
         </span>
       </Modal.Header>
       <Modal.Body>
-        <Callout color="red">
+        <Callout color="danger">
           <p className="text-sm">{impact}</p>
         </Callout>
-        <p className="mt-3 text-xs text-secondary-600 dark:text-secondary-400">
+        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-400))]">
           This cannot be undone. Orders already filled are not affected.
         </p>
       </Modal.Body>
@@ -106,7 +106,7 @@ export function ConfirmAggregate({
         <Button data-fancy-trading-confirm-cancel="" onClick={onCancel}>
           Keep everything
         </Button>
-        <Button data-fancy-trading-confirm-accept="" color="red" onClick={onConfirm}>
+        <Button data-fancy-trading-confirm-accept="" color="danger" onClick={onConfirm}>
           {confirmLabel ?? title}
         </Button>
       </Modal.Footer>
@@ -148,7 +148,7 @@ export function WarningNotice({
 
   return (
     <div data-fancy-trading-warning={id} data-scope={scope} className={className}>
-      <Callout color="amber">
+      <Callout color="warning">
         <p className="text-sm font-medium">{message}</p>
         {detail ? <p className="mt-1 text-xs opacity-80">{detail}</p> : null}
         <Button
@@ -195,7 +195,7 @@ export function WarningConsole({ registry, className, onChange }: WarningConsole
 
   return (
     <div data-fancy-trading-warning-console="" className={className}>
-      <Callout color="blue">
+      <Callout color="info">
         <p className="text-sm">
           This page can only be used to <strong>enable</strong> messages you have turned off, not
           to disable them. A message can only be silenced from the message itself, so you have
@@ -204,7 +204,7 @@ export function WarningConsole({ registry, className, onChange }: WarningConsole
       </Callout>
 
       {rows.length === 0 ? (
-        <p className="mt-3 text-sm text-secondary-600 dark:text-secondary-400">
+        <p className="mt-3 text-sm text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-400))]">
           No messages have fired yet. Nothing can be turned off until it has.
         </p>
       ) : (
