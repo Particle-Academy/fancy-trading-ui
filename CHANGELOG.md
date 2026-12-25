@@ -10,6 +10,8 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-25
+
 ### Fixed
 
 - **Muted labels are readable in dark mode.** With no `--fancy-text-muted-dark` set, labels were zinc-500 (3.7:1 on zinc-900); they are now zinc-400 (6.7:1), react-fancy's own value for that token. Nothing to do.
