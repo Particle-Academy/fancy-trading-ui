@@ -182,7 +182,7 @@ function BookSide({
             <Table.Cell className="px-1 py-0.5 text-right text-xs">{p.size}</Table.Cell>
             <Table.Cell
               data-cumulative={p.cumulative}
-              className="px-1 py-0.5 text-right text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
+              className="px-1 py-0.5 text-right text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]"
             >
               {p.cumulative}
             </Table.Cell>
@@ -306,7 +306,7 @@ export function DepthChart({
         </div>
       </div>
 
-      <p className="px-2 pb-2 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+      <p className="px-2 pb-2 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
         Cumulative size outward from the mid. Read it as market impact — what would fill sweeping
         to a price — not as a measure of how deep the market is.
         {max.v === 0n ? "" : ` Deepest visible level: ${formatDecimal(max)}.`}

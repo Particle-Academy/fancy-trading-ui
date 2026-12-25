@@ -185,7 +185,7 @@ export function OrdersTable({
                       </p>
                     ) : null}
                   </Table.Cell>
-                  <Table.Cell className="text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+                  <Table.Cell className="text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                     <span title="Client order id — the only handle that exists between 'sent' and 'acknowledged'">
                       {o.clientOrderId}
                     </span>
@@ -390,7 +390,7 @@ export function FillsTable({
         </Table>
       )}
 
-      <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+      <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
         Fills are append-only. A bust or a correction adds a record; it never removes the original,
         because a quietly deleted fill changes P&amp;L history with nothing on screen to say why.
       </p>
@@ -516,7 +516,7 @@ export function PositionsTable({
                     className="tabular-nums"
                   >
                     {p.avgPrice ?? "—"}
-                    <span className="ml-1 text-[0.625rem] uppercase text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+                    <span className="ml-1 text-[0.625rem] uppercase text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                       {p.avgPriceSource === "calculated" ? "calc" : "broker"}
                     </span>
                   </Table.Cell>
@@ -532,7 +532,7 @@ export function PositionsTable({
                     {p.openTradeEquity !== undefined ? (
                       <span
                         data-fancy-trading-open-trade-equity=""
-                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
+                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]"
                         title="Open trade equity. Futures are marked to market in CASH every day and the basis resets to the settlement price, so this is not the same number as unrealised P&L carried across days."
                       >
                         OTE {p.openTradeEquity}
@@ -545,7 +545,7 @@ export function PositionsTable({
                     {p.marginMode ? (
                       <span
                         data-fancy-trading-margin-mode={p.marginMode}
-                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"
+                        className="ml-1 text-[0.625rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]"
                         title={
                           p.marginMode === "cross"
                             ? "CROSS margin: this is a property of the ACCOUNT and moves whenever any other position moves."
@@ -597,7 +597,7 @@ export function PositionsTable({
       )}
 
       {positions.some((p) => p.marginCushion && p.marginCushion !== "ok") ? (
-        <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+        <p className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
           A margin cushion warning is not a guarantee of one: in a fast move positions can be
           liquidated without a warning appearing first.
         </p>

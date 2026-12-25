@@ -244,7 +244,7 @@ export function TimeAndSales({
                     {showMicros ? (
                       <span
                         data-fancy-trading-tape-micros=""
-                        className="text-[color:var(--fancy-text-faint,var(--color-secondary-400))] dark:text-[color:var(--fancy-text-faint-dark,var(--color-secondary-400))]"
+                        className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]"
                       >
                         {String(p.microseconds ?? 0).padStart(3, "0")}
                       </span>
@@ -255,7 +255,7 @@ export function TimeAndSales({
                   </Table.Cell>
                   <Table.Cell className="px-1 py-0.5 text-right text-xs">{p.size}</Table.Cell>
                   <Table.Cell
-                    className={`px-1 py-0.5 text-xs ${enc?.className ?? "text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]"}`}
+                    className={`px-1 py-0.5 text-xs ${enc?.className ?? "text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]"}`}
                     title={
                       p.aggressor === "unknown"
                         ? "The aggressor side is not known for this print, and has not been guessed."
@@ -273,8 +273,8 @@ export function TimeAndSales({
                       </>
                     )}
                   </Table.Cell>
-                  <Table.Cell className="px-1 py-0.5 text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">{p.venue ?? ""}</Table.Cell>
-                  <Table.Cell className="px-1 py-0.5 text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">{(p.conditions ?? []).join(" ")}</Table.Cell>
+                  <Table.Cell className="px-1 py-0.5 text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">{p.venue ?? ""}</Table.Cell>
+                  <Table.Cell className="px-1 py-0.5 text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">{(p.conditions ?? []).join(" ")}</Table.Cell>
                 </Table.Row>
               );
             })}
@@ -283,7 +283,7 @@ export function TimeAndSales({
       )}
 
       {delta.inferredPrints > 0 ? (
-        <p data-fancy-trading-tape-inference-note="" className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+        <p data-fancy-trading-tape-inference-note="" className="px-2 py-1 text-[0.6875rem] text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
           {delta.inferredPrints} of {delta.prints} prints have an <strong>inferred</strong> aggressor
           side, covering {delta.inferredVolume} of the volume. Inferred sides are shown in italics.
           The US equities SIP does not report the aggressor, so for equities this is a

@@ -300,7 +300,7 @@ export function PriceLadder(props: PriceLadderProps) {
                   key={r.displayPrice}
                   data-fancy-trading-ladder-row={r.displayPrice}
                   onMouseUp={() => dropOn(r.displayPrice)}
-                  className="border-b border-[color:var(--fancy-border,var(--color-secondary-100))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]"
+                  className="border-b border-[color:var(--fancy-border,var(--color-secondary-100))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))]"
                 >
                   {COLUMNS.map((column) => (
                     <Table.Cell
@@ -324,7 +324,7 @@ export function PriceLadder(props: PriceLadderProps) {
                             <span
                               data-fancy-trading-ladder-position=""
                               title={`Position ${position!.qty} at ${position!.avgPrice} (${position!.avgPriceSource ?? "service"}-provided average)`}
-                              className="ml-1 rounded bg-[color:var(--fancy-surface-muted,var(--color-secondary-200))] px-1 dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-700))]"
+                              className="ml-1 rounded bg-[color:var(--fancy-surface-muted,var(--color-secondary-200))] px-1 dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-200))]"
                             >
                               {position!.qty}
                             </span>

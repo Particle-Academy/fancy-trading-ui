@@ -98,7 +98,7 @@ export function ConfirmAggregate({
         <Callout color="danger">
           <p className="text-sm">{impact}</p>
         </Callout>
-        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-400))]">
+        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
           This cannot be undone. Orders already filled are not affected.
         </p>
       </Modal.Body>
@@ -204,7 +204,7 @@ export function WarningConsole({ registry, className, onChange }: WarningConsole
       </Callout>
 
       {rows.length === 0 ? (
-        <p className="mt-3 text-sm text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-400))]">
+        <p className="mt-3 text-sm text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
           No messages have fired yet. Nothing can be turned off until it has.
         </p>
       ) : (

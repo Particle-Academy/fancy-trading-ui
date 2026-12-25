@@ -10,6 +10,12 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Muted labels are readable in dark mode.** With no `--fancy-text-muted-dark` set, labels were zinc-500 (3.7:1 on zinc-900); they are now zinc-400 (6.7:1), react-fancy's own value for that token. Nothing to do.
+- **The approval dialog, cancel notes, order chips and borders use dark colours in dark mode.** Their dark colours were turned over twice, so with no token set the panel an agent's order is approved on, and the working-order chip, were light under light text, the notes were 2.3:1, and borders were near white. Each is now react-fancy's own dark value. Light mode is unchanged. Nothing to do.
+- **Microseconds on the tape are readable.** They were zinc-400 in light mode (2.6:1) and zinc-600 in dark (2.3:1); they now use the muted text colour, 4.8:1 and 6.7:1. Nothing to do.
+
 ## [0.2.0] — 2026-12-21
 
 ### Security

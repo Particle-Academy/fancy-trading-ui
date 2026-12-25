@@ -351,7 +351,7 @@ export function OrderTicket(props: OrderTicketProps) {
             </Callout>
           </div>
         ) : ticket.verdict?.unevaluated.length ? (
-          <p className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+          <p className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
             Limits not checked, for want of the data to check them:{" "}
             {ticket.verdict.unevaluated.join(", ")}.
           </p>
@@ -387,7 +387,7 @@ export function OrderTicket(props: OrderTicketProps) {
 
 function AttachedSummary({ attached }: { attached: AttachedOrders }) {
   return (
-    <div data-fancy-trading-ticket-attached="" className="rounded border border-[color:var(--fancy-border,var(--color-secondary-200))] p-2 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]">
+    <div data-fancy-trading-ticket-attached="" className="rounded border border-[color:var(--fancy-border,var(--color-secondary-200))] p-2 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))]">
       <p className="font-medium">Attached orders</p>
       {attached.takeProfit ? <p>Take profit at {attached.takeProfit.limitPrice}</p> : null}
       {attached.stopLoss ? (
@@ -417,7 +417,7 @@ function Estimate({ estimate, currency }: { estimate: TicketEstimate; currency?:
   const cell = (label: string, v: ReactNode) =>
     v === undefined || v === null ? null : (
       <div>
-        <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">{label}</dt>
+        <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">{label}</dt>
         <dd className="tabular-nums">
           {currency}
           {v}
@@ -434,7 +434,7 @@ function Estimate({ estimate, currency }: { estimate: TicketEstimate; currency?:
         {cell("Buying power after", estimate.buyingPowerAfter)}
         {estimate.liquidationPrice ? (
           <div>
-            <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+            <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
               Liquidation
             </dt>
             <dd className="tabular-nums">
@@ -455,13 +455,13 @@ function Estimate({ estimate, currency }: { estimate: TicketEstimate; currency?:
       {estimate.lookAhead ? (
         <dl
           data-fancy-trading-ticket-lookahead=""
-          className="grid grid-cols-3 gap-2 border-t border-dashed border-[color:var(--fancy-border,var(--color-secondary-200))] pt-2 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]"
+          className="grid grid-cols-3 gap-2 border-t border-dashed border-[color:var(--fancy-border,var(--color-secondary-200))] pt-2 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))]"
         >
           {cell("Look ahead funds", estimate.lookAhead.availableFunds)}
           {cell("Look ahead excess", estimate.lookAhead.excessLiquidity)}
           {estimate.lookAhead.nextChangeAt ? (
             <div>
-              <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+              <dt className="text-[0.6875rem] uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                 Next change
               </dt>
               <dd>{new Date(estimate.lookAhead.nextChangeAt).toISOString().slice(11, 16)}</dd>
@@ -494,24 +494,24 @@ function ApprovalDialog({
       aria-label="Approve the agent's proposed order"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="w-full max-w-md rounded-lg bg-[color:var(--fancy-surface,var(--color-white))] p-4 shadow-xl dark:bg-[color:var(--fancy-surface-dark,var(--color-secondary-900))]">
+      <div className="w-full max-w-md rounded-lg bg-[color:var(--fancy-surface,var(--color-white))] p-4 shadow-xl dark:bg-[color:var(--fancy-surface-dark,var(--color-secondary-100))]">
         <div className="flex items-center gap-2">
           <ModeMarker mode={mode} />
           <h2 className="text-sm font-semibold">An agent proposes this order</h2>
         </div>
 
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Symbol</dt>
+          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Symbol</dt>
           <dd className="tabular-nums">{intent.symbol}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Side</dt>
+          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Side</dt>
           <dd>{intent.side}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Quantity</dt>
+          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Quantity</dt>
           <dd className="tabular-nums">{intent.qty.v.toString()}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Type</dt>
+          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Type</dt>
           <dd>{intent.type}</dd>
           {intent.limitPrice ? (
             <>
-              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Limit</dt>
+              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Limit</dt>
               <dd className="tabular-nums">
                 {formatPrice(intent.limitPrice, instrument.priceDisplay)}
               </dd>
@@ -519,17 +519,17 @@ function ApprovalDialog({
           ) : null}
           {intent.triggerPrice ? (
             <>
-              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Trigger</dt>
+              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Trigger</dt>
               <dd className="tabular-nums">
                 {formatPrice(intent.triggerPrice, instrument.priceDisplay)}
               </dd>
             </>
           ) : null}
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">Time in force</dt>
+          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Time in force</dt>
           <dd>{intent.tif}</dd>
         </dl>
 
-        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-400))]">
+        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
           Agents propose; humans confirm. Approving this places a real order in {mode} mode.
         </p>
 

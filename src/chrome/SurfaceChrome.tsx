@@ -91,7 +91,7 @@ export function SurfaceChrome({
     >
       <header
         data-fancy-trading-chrome=""
-        className="flex items-center gap-2 border-b border-[color:var(--fancy-border,var(--color-secondary-200))] px-2 py-1 dark:border-[color:var(--fancy-border-dark,var(--color-secondary-800))]"
+        className="flex items-center gap-2 border-b border-[color:var(--fancy-border,var(--color-secondary-200))] px-2 py-1 dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))]"
       >
         <ModeMarker mode={mode} />
 
