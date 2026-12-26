@@ -25,6 +25,7 @@ import {
   type ReconciliationBreak,
 } from "../safety/reconciliation.ts";
 import { ModeMarker, assertMode } from "./ModeMarker.tsx";
+import { neutralCallout } from "../neutral.ts";
 
 export type SurfaceChromeProps = {
   /** Which surface this is. Used for the stable handle and for activity events. */
@@ -175,7 +176,7 @@ export type WithheldProps = {
 export function Withheld({ limitation, className }: WithheldProps) {
   return (
     <div data-fancy-trading-withheld={limitation.reason} className={className}>
-      <Callout color="zinc">
+      <Callout className={neutralCallout}>
         <p className="text-sm">{limitationSummary(limitation)}</p>
       </Callout>
     </div>

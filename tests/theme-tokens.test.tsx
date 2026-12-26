@@ -24,6 +24,12 @@ vi.mock("../src/chart/engine.ts", async (original) => ({
 import { DARK_THEME, LIGHT_THEME } from "../src/chart/engine.ts";
 import { TradingChart, type TradingChartProps } from "../src/chart/TradingChart.tsx";
 import { ModeMarker } from "../src/chrome/ModeMarker.tsx";
+import { Withheld } from "../src/chrome/SurfaceChrome.tsx";
+import { OrdersTable } from "../src/surfaces/blotter/Blotter.tsx";
+import { OrderBook } from "../src/surfaces/book/OrderBook.tsx";
+import { TimeAndSales } from "../src/surfaces/tape/TimeAndSales.tsx";
+import { OrderTicket } from "../src/surfaces/ticket/OrderTicket.tsx";
+import { Badge, Callout } from "@particle-academy/react-fancy";
 import { encodeDirection } from "../src/direction.ts";
 import { render } from "./render.tsx";
 
@@ -137,6 +143,74 @@ describe("the DOM", () => {
   });
 });
 
+/**
+ * Classes are resolved the way Tailwind and the browser do: `/NN` is the alpha, and
+ * `var(--token, fallback)` is the token when a host sets it, else the fallback.
+ */
+type Tokens = Record<string, string>;
+
+function resolveVar(value: string, tokens: Tokens): string {
+  const match = /^var\((--fancy-[a-z0-9-]+),(.*)\)$/.exec(value);
+  if (!match) return value;
+  return tokens[match[1] as string] ?? resolveVar(match[2] as string, tokens);
+}
+
+/** `dark:bg-[color:var(--fancy-p-x-500,var(--color-rose-500))]/10` to `dark:bg-rose-500/10`. */
+function paint(cls: string, tokens: Tokens = {}): string {
+  const match = /^(.*)-\[color:(.*)\](\/\d+)?$/.exec(cls);
+  if (!match) return cls;
+  const colour = resolveVar(match[2] as string, tokens).replace(/^var\(--color-([a-z]+-\d+)\)$/, "$1");
+  return `${match[1]}-${colour}${match[3] ?? ""}`;
+}
+
+/** Every class of `el`, painted and sorted, so two elements can be compared whole. */
+const classes = (el: Element, tokens?: Tokens) => [...el.classList].map((c) => paint(c, tokens)).sort();
+/** The classes that still name a fixed palette colour once every token is set. */
+const FIXED = /-(?:zinc|green|violet|indigo|blue)-\d+/;
+/** Every token `el` reads, each set to a colour of its own. */
+const allTokens = (el: Element): Tokens =>
+  Object.fromEntries([...el.className.matchAll(/--fancy-[a-z0-9-]+/g)].map(([t], i) => [t, `#0000${String(i).padStart(2, "0")}`]));
+
+describe("neutral badges and notices", () => {
+  const instrument = {
+    id: "ES", symbol: "ES", priceExp: 2, qtyExp: 0, priceDisplay: { kind: "decimal", places: 2 }, tickSize: "0.25", multiplier: "50", contractType: "linear",
+  } as const;
+  const book = { bids: [{ price: "5000.00", size: "10" }], asks: [{ price: "5000.25", size: "15" }], sync: "live", completeness: "consolidated" } as const;
+  const BADGE = "[data-react-fancy-badge]";
+  /** Each surface, and the text of its own neutral element. */
+  const cases = [
+    ["chart", chart(), BADGE, /^0 bars$/],
+    ["measured profile", chart({ instrument, profilePrints: [{ price: "5000.00", size: "1" }], profileBucketSize: "0.25" } as never), "[data-fancy-trading-chart-profile=measured]", /./],
+    ["cancelled order", <OrdersTable mode="sim" orders={[{ clientOrderId: "c", symbol: "ES", side: "buy", type: "limit", qty: "2", cumQty: "0", leavesQty: "2", status: "canceled", tif: "day", receivedAt: 1, updatedAt: 1 }]} />, BADGE, /cancel/i],
+    ["book", <OrderBook mode="sim" instrument={instrument} state={book as never} />, BADGE, /^spread /],
+    ["tape", <TimeAndSales mode="sim" instrument={instrument} prints={[]} />, "[data-fancy-trading-tape-delta]", /./],
+    ["ticket", <OrderTicket mode="sim" instrument={instrument} value={{ side: "buy", type: "limit", qty: "1", limitPrice: "5000.00", tif: "day" } as never} onChange={() => {}} onSubmit={() => {}} clientOrderId="c" />, BADGE, /^B buy$/],
+    ["notice", <Withheld limitation={{ reason: "not-subscribed", withheld: "Depth", detail: "x" } as never} />, "[data-react-fancy-callout]", /./],
+  ] as const;
+  const find = (el: React.ReactElement, sel: string, text: RegExp) => {
+    const h = render(el);
+    const found = h.all(sel).filter((e) => text.test(e.textContent!));
+    expect(found).toHaveLength(1);
+    const copy = found[0]!.cloneNode() as Element;
+    h.unmount();
+    return copy;
+  };
+
+  test.each(cases)("%s: with no token set, exactly the zinc react-fancy paints", (name, el, sel, text) => {
+    const old = sel === "[data-react-fancy-callout]"
+      ? <Callout color="zinc">x</Callout>
+      : <Badge size="sm" color="zinc" variant={name === "cancelled order" ? "soft" : "outline"}>x</Badge>;
+    expect(classes(find(el, sel, text))).toEqual(classes(find(old, sel.includes("callout") ? sel : BADGE, /x/)));
+  });
+
+  test.each(cases)("%s: setting the tokens repaints every colour, in light and dark", (_, el, sel, text) => {
+    const found = find(el, sel, text);
+    const tokens = allTokens(found);
+    expect(Object.keys(tokens).length).toBeGreaterThanOrEqual(4);
+    expect(classes(found, tokens).filter((c) => FIXED.test(c))).toEqual([]);
+  });
+});
+
 /** Literals the package keeps, and why. Removed before the scan, so a new one fails. */
 const ALLOWED: Array<[file: string, literal: RegExp, why: string]> = [
   ["chrome/ModeMarker.tsx", /forcedStyles\("#[0-9a-f]{6}", "#[0-9a-f]{6}"\)/g, "a safety device: live must never be themed to look like sim"],
@@ -144,7 +218,6 @@ const ALLOWED: Array<[file: string, literal: RegExp, why: string]> = [
   ["direction.ts", /text-(?:sky|orange)-\d+/g, "the colour-blind-safe pair, chosen for its two hues"],
   ["surfaces/ticket/OrderTicket.tsx", /bg-black\/50/g, "a modal scrim, literal in react-fancy's Modal too"],
   ["chart/theme-tokens.ts", /"#(?:000|fff)"/g, "the canvas probe's two reference colours"],
-  ["*", /color="zinc"|"zinc"/g, "a neutral badge or notice: react-fancy has no neutral intent"],
 ];
 
 /** Colour literals, palette classes and hue props left once comments and tokens are gone. */

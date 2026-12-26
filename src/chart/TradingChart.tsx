@@ -48,6 +48,7 @@ import {
   type SessionDecorations,
 } from "./engine.ts";
 import { DARK_TOKENS, LIGHT_TOKENS, resolveChartTheme, watchThemeTokens } from "./theme-tokens.ts";
+import { neutralBadge } from "../neutral.ts";
 
 /**
  * Resolve the options the engine is created with.
@@ -376,7 +377,7 @@ export function TradingChart(props: TradingChartProps) {
       title={
         <span className="flex items-center gap-2">
           <span>{displaySymbol ?? symbol}</span>
-          <Badge size="sm" color="zinc" variant="outline">
+          <Badge size="sm" variant="outline" className={neutralBadge}>
             {windowed.length} bars
           </Badge>
           {profile ? (
@@ -386,8 +387,9 @@ export function TradingChart(props: TradingChartProps) {
               data-profile-total={profile.total}
               data-profile-session={profileSession ?? ""}
               size="sm"
-              color={profile.approximate ? "warning" : "zinc"}
+              color={profile.approximate ? "warning" : undefined}
               variant="outline"
+              className={profile.approximate ? undefined : neutralBadge}
               title={
                 profileSession
                   ? `Session ${profileSession} only — the profile resets each session.`

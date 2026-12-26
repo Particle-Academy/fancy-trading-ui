@@ -41,6 +41,7 @@ export {
   type DepthPoint,
   type ImpactResult,
 } from "./book.ts";
+import { neutralBadge } from "../../neutral.ts";
 
 /**
  * A book that covers less than the whole market says so, in the place the rest
@@ -112,7 +113,7 @@ export function OrderBook({
         <span className="flex items-center gap-2">
           <span>{instrument.displaySymbol ?? instrument.symbol}</span>
           {top.spread ? (
-            <Badge size="sm" color="zinc" variant="outline" data-fancy-trading-book-spread="">
+            <Badge size="sm" variant="outline" className={neutralBadge} data-fancy-trading-book-spread="">
               spread {formatPrice(top.spread, instrument.priceDisplay)}
             </Badge>
           ) : null}

@@ -27,6 +27,7 @@ import { encodeSide, type DirectionPalette } from "../../direction.ts";
 import { formatPrice } from "../../format.ts";
 import type { TicketInstrument } from "../ticket/types.ts";
 import { sessionKey, type SessionCalendar } from "../../sessions.ts";
+import { neutralBadge } from "../../neutral.ts";
 
 /** Where the aggressor side came from. Never omitted, never assumed. */
 export type AggressorSource = "venue" | "inferred";
@@ -188,8 +189,8 @@ export function TimeAndSales({
           <Badge
             data-fancy-trading-tape-delta={delta.delta}
             size="sm"
-            color="zinc"
             variant="outline"
+            className={neutralBadge}
             title={
               [
                 delta.session

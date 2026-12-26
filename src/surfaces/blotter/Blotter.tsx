@@ -18,6 +18,7 @@ import type { Limitation } from "../../safety/limited.ts";
 import { TRADING_ACTIONS, emitTradingActivity, type TradingActivityEmitter } from "../../activity.ts";
 import { directionOf, encodeDirection, encodeSide, type DirectionPalette } from "../../direction.ts";
 import { formatSignedMoney } from "../../format.ts";
+import { neutralSoftBadge } from "../../neutral.ts";
 import {
   CUSHION_LABEL,
   presentOrder,
@@ -176,7 +177,12 @@ export function OrdersTable({
                     ) : null}
                   </Table.Cell>
                   <Table.Cell>
-                    <Badge size="sm" color={stateColour(p.state)} variant="soft">
+                    <Badge
+                      size="sm"
+                      color={stateColour(p.state)}
+                      variant="soft"
+                      className={stateColour(p.state) ? undefined : neutralSoftBadge}
+                    >
                       {p.label}
                     </Badge>
                     {p.note ? (
@@ -237,7 +243,8 @@ function isTerminal(state: string): boolean {
   return ["filled", "canceled", "rejected", "expired", "replaced"].includes(state);
 }
 
-function stateColour(state: string): "success" | "danger" | "warning" | "zinc" | "info" {
+/** The intent an order state is shown in; `undefined` is neutral. */
+function stateColour(state: string): "success" | "danger" | "warning" | "info" | undefined {
   switch (state) {
     case "filled":
       return "success";
@@ -246,7 +253,7 @@ function stateColour(state: string): "success" | "danger" | "warning" | "zinc" |
     case "rejected":
       return "danger";
     case "canceled":
-      return "zinc";
+      return undefined;
     case "accepted":
     case "cancelRequested":
     case "replaceRequested":
