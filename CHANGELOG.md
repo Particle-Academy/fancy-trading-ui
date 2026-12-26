@@ -20,6 +20,11 @@ one. Every breaking entry says what you have to DO, not just what moved.
 - Redundant local neutral badge color overrides. The shared Badge renders the
   same colors in light and dark, including custom theme tokens.
 
+### Fixed
+
+- CI builds before testing so the package-entry checks run on a fresh checkout
+  instead of skipping because no bundle exists yet.
+
 ## [0.3.0] - 2026-12-26
 
 ### Changed
