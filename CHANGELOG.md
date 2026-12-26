@@ -10,6 +10,8 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-26
+
 ### Changed
 
 - **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer
