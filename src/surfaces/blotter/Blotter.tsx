@@ -18,7 +18,6 @@ import type { Limitation } from "../../safety/limited.ts";
 import { TRADING_ACTIONS, emitTradingActivity, type TradingActivityEmitter } from "../../activity.ts";
 import { directionOf, encodeDirection, encodeSide, type DirectionPalette } from "../../direction.ts";
 import { formatSignedMoney } from "../../format.ts";
-import { neutralSoftBadge } from "../../neutral.ts";
 import {
   CUSHION_LABEL,
   presentOrder,
@@ -181,7 +180,6 @@ export function OrdersTable({
                       size="sm"
                       color={stateColour(p.state)}
                       variant="soft"
-                      className={stateColour(p.state) ? undefined : neutralSoftBadge}
                     >
                       {p.label}
                     </Badge>

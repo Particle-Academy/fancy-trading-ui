@@ -46,7 +46,6 @@ import {
   useOrderTicket,
   type TicketMarketContext,
 } from "./useOrderTicket.ts";
-import { neutralBadge } from "../../neutral.ts";
 
 /** Extras that travel with the intent but are not part of the domain type. */
 export type SubmitExtras = {
@@ -226,7 +225,7 @@ export function OrderTicket(props: OrderTicketProps) {
       title={
         <span className="flex items-center gap-2">
           <span>{instrument.displaySymbol ?? instrument.symbol}</span>
-          <Badge size="sm" variant="outline" className={neutralBadge}>
+          <Badge size="sm" variant="outline">
             {side.glyph} {side.label}
           </Badge>
         </span>
