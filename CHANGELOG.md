@@ -10,6 +10,8 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 ### Changed
 
 - **The neutral badges and the "not shown" notice read the kit's `--fancy-*` tokens.** The bar count, measured profile, spread, session delta and side badges read `--fancy-text-soft` and `--fancy-p-neutral-300` (dark: `--fancy-text-soft-dark` and `--fancy-p-neutral-600`); a cancelled order's badge reads `--fancy-surface-muted` and `--fancy-text-soft` (dark: `--fancy-p-neutral-900` and `--fancy-text-soft-dark`); the notice reads the neutral scale. Each keeps its old grey as the fallback. The LIVE / SIM / REPLAY marker is still fixed on purpose. **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at a surface header once after upgrading.
