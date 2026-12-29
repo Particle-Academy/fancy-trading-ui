@@ -10,6 +10,12 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-28
+
+### Fixed
+
+- **The approval dialog for an agent's order scrolls in a short window.** Approve and Reject could be outside the window, with no way to reach them. **What to do:** nothing.
+
 ## [0.4.0] - 2026-12-26
 
 ### Changed

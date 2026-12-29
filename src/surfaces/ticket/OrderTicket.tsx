@@ -494,7 +494,9 @@ function ApprovalDialog({
       aria-label="Approve the agent's proposed order"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="w-full max-w-md rounded-lg bg-[color:var(--fancy-surface,var(--color-white))] p-4 shadow-xl dark:bg-[color:var(--fancy-surface-dark,var(--color-secondary-100))]">
+      {/* The whole panel scrolls, not only the details: the buttons come after
+          everything they approve. */}
+      <div className="max-h-full w-full max-w-md overflow-y-auto overscroll-contain rounded-lg bg-[color:var(--fancy-surface,var(--color-white))] p-4 shadow-xl dark:bg-[color:var(--fancy-surface-dark,var(--color-secondary-100))]">
         <div className="flex items-center gap-2">
           <ModeMarker mode={mode} />
           <h2 className="text-sm font-semibold">An agent proposes this order</h2>

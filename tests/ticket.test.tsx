@@ -135,6 +135,16 @@ describe("an agent proposes; a human confirms — and nothing relaxes it", () =>
     h.unmount();
   });
 
+  test("in a short window the proposal scrolls, so both answers can be reached", () => {
+    const h = render(ticket({ origin: "agent" }));
+    click(h.find("[data-fancy-trading-ticket-submit]"));
+    const panel = h.container.ownerDocument.body.querySelector("[data-fancy-trading-approval] > div")!;
+    expect(panel.classList.contains("max-h-full")).toBe(true);
+    expect(panel.classList.contains("overflow-y-auto")).toBe(true);
+    expect(panel.querySelector("[data-fancy-trading-approval-accept]")).not.toBeNull();
+    h.unmount();
+  });
+
   test("only after a human confirms does the order go, and it carries the approval", () => {
     const onSubmit = vi.fn();
     const h = render(ticket({ onSubmit, origin: "agent", approver: "glenn" }));
