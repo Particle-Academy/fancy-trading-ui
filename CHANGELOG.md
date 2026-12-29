@@ -10,6 +10,8 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
 ### Changed
 
 - **BREAKING: requires react-fancy 6.38.1 or newer** (was 6.34.0), for its dialog that scrolls in a short window. **What to do:** update react-fancy with this package.
