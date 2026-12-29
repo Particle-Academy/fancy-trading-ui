@@ -18,6 +18,7 @@ import {
   Button,
   Callout,
   Input,
+  Modal,
   Select,
   Switch,
 } from "@particle-academy/react-fancy";
@@ -487,53 +488,64 @@ function ApprovalDialog({
   onReject: () => void;
 }) {
   return (
-    <div
+    // Escape and a click beside the dialog reject, so neither can place an order.
+    // No Modal.Body or Footer: the whole panel scrolls, and the buttons come
+    // after everything they approve.
+    <Modal
+      open
+      onClose={onReject}
+      size="sm"
       data-fancy-trading-approval={intent.clientOrderId}
-      role="dialog"
-      aria-modal="true"
       aria-label="Approve the agent's proposed order"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      {/* The whole panel scrolls, not only the details: the buttons come after
-          everything they approve. */}
-      <div className="max-h-full w-full max-w-md overflow-y-auto overscroll-contain rounded-lg bg-[color:var(--fancy-surface,var(--color-white))] p-4 shadow-xl dark:bg-[color:var(--fancy-surface-dark,var(--color-secondary-100))]">
-        <div className="flex items-center gap-2">
-          <ModeMarker mode={mode} />
-          <h2 className="text-sm font-semibold">An agent proposes this order</h2>
+      <div className="p-4">
+        {/* The first tab stop, so the focus lands here: the order is read before
+            a key can answer it, and in a short window its top is in view. */}
+        <div
+          data-fancy-trading-approval-details=""
+          tabIndex={0}
+          role="group"
+          aria-label="Proposed order"
+          className="rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--fancy-focus,var(--color-blue-500))] dark:focus-visible:ring-[color:var(--fancy-focus-dark,var(--color-blue-400))]"
+        >
+          <div className="flex items-center gap-2">
+            <ModeMarker mode={mode} />
+            <h2 className="text-sm font-semibold">An agent proposes this order</h2>
+          </div>
+
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
+            <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Symbol</dt>
+            <dd className="tabular-nums">{intent.symbol}</dd>
+            <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Side</dt>
+            <dd>{intent.side}</dd>
+            <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Quantity</dt>
+            <dd className="tabular-nums">{intent.qty.v.toString()}</dd>
+            <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Type</dt>
+            <dd>{intent.type}</dd>
+            {intent.limitPrice ? (
+              <>
+                <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Limit</dt>
+                <dd className="tabular-nums">
+                  {formatPrice(intent.limitPrice, instrument.priceDisplay)}
+                </dd>
+              </>
+            ) : null}
+            {intent.triggerPrice ? (
+              <>
+                <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Trigger</dt>
+                <dd className="tabular-nums">
+                  {formatPrice(intent.triggerPrice, instrument.priceDisplay)}
+                </dd>
+              </>
+            ) : null}
+            <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Time in force</dt>
+            <dd>{intent.tif}</dd>
+          </dl>
+
+          <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
+            Agents propose; humans confirm. Approving this places a real order in {mode} mode.
+          </p>
         </div>
-
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Symbol</dt>
-          <dd className="tabular-nums">{intent.symbol}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Side</dt>
-          <dd>{intent.side}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Quantity</dt>
-          <dd className="tabular-nums">{intent.qty.v.toString()}</dd>
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Type</dt>
-          <dd>{intent.type}</dd>
-          {intent.limitPrice ? (
-            <>
-              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Limit</dt>
-              <dd className="tabular-nums">
-                {formatPrice(intent.limitPrice, instrument.priceDisplay)}
-              </dd>
-            </>
-          ) : null}
-          {intent.triggerPrice ? (
-            <>
-              <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Trigger</dt>
-              <dd className="tabular-nums">
-                {formatPrice(intent.triggerPrice, instrument.priceDisplay)}
-              </dd>
-            </>
-          ) : null}
-          <dt className="text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">Time in force</dt>
-          <dd>{intent.tif}</dd>
-        </dl>
-
-        <p className="mt-3 text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
-          Agents propose; humans confirm. Approving this places a real order in {mode} mode.
-        </p>
 
         <div className="mt-4 flex justify-end gap-2">
           <Button data-fancy-trading-approval-reject="" onClick={onReject}>
@@ -544,6 +556,6 @@ function ApprovalDialog({
           </Button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }

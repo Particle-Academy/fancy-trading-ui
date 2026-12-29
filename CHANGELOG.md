@@ -10,6 +10,14 @@ one. Every breaking entry says what you have to DO, not just what moved.
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: requires react-fancy 6.38.1 or newer** (was 6.34.0), for its dialog that scrolls in a short window. **What to do:** update react-fancy with this package.
+
+### Fixed
+
+- **The approval dialog for an agent's order keeps the keyboard inside it.** It said it was modal, but Tab could still reach the page behind it. It is now react-fancy's `Modal`: focus starts on the order's details, Tab stays in the dialog, and focus returns to the submit button afterwards. Escape, or a click beside the dialog, rejects the order. **What to do:** nothing, unless your own CSS or tests select `[data-fancy-trading-approval] > div`: that attribute is now on the panel itself.
+
 ## [0.4.1] - 2026-12-28
 
 ### Fixed

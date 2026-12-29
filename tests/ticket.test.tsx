@@ -12,6 +12,7 @@
  * implementation** — an agent intent submitted with no approval must not
  * produce an order, and no combination of public options may make it.
  */
+import { act } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { OrdStatus } from "@particle-academy/fancy-trading";
 import { OrderTicket } from "../src/surfaces/ticket/OrderTicket.tsx";
@@ -138,10 +139,49 @@ describe("an agent proposes; a human confirms — and nothing relaxes it", () =>
   test("in a short window the proposal scrolls, so both answers can be reached", () => {
     const h = render(ticket({ origin: "agent" }));
     click(h.find("[data-fancy-trading-ticket-submit]"));
-    const panel = h.container.ownerDocument.body.querySelector("[data-fancy-trading-approval] > div")!;
-    expect(panel.classList.contains("max-h-full")).toBe(true);
+    const panel = h.container.ownerDocument.body.querySelector("[data-fancy-trading-approval]")!;
+    expect(panel.className).toContain("max-h-");
     expect(panel.classList.contains("overflow-y-auto")).toBe(true);
     expect(panel.querySelector("[data-fancy-trading-approval-accept]")).not.toBeNull();
+    h.unmount();
+  });
+
+  test("the proposal takes the keyboard: focus starts on its details and Tab stays inside", () => {
+    const h = render(ticket({ origin: "agent" }));
+    const opener = h.find("[data-fancy-trading-ticket-submit]")!.closest("button") as HTMLButtonElement;
+    act(() => opener.focus());
+    click(opener);
+    const doc = h.container.ownerDocument;
+    const dialog = doc.body.querySelector<HTMLElement>("[data-fancy-trading-approval]")!;
+    const details = dialog.querySelector<HTMLElement>("[data-fancy-trading-approval-details]")!;
+    const accept = dialog.querySelector<HTMLElement>("[data-fancy-trading-approval-accept]")!.closest("button")!;
+    expect(dialog.getAttribute("role")).toBe("dialog");
+    // Not on a button: Enter must not answer before the order was read.
+    expect(doc.activeElement).toBe(details);
+    expect(details.textContent).toContain("5000.00");
+
+    const tab = (from: HTMLElement, shiftKey: boolean) => {
+      act(() => from.focus());
+      act(() => void from.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", shiftKey, bubbles: true, cancelable: true })));
+      return doc.activeElement;
+    };
+    expect(tab(accept, false)).toBe(details);
+    expect(tab(details, true)).toBe(accept);
+
+    click(dialog.querySelector("[data-fancy-trading-approval-reject]"));
+    expect(doc.body.querySelector("[data-fancy-trading-approval]")).toBeNull();
+    expect(doc.activeElement).toBe(opener);
+    h.unmount();
+  });
+
+  test("Escape rejects the proposal and places nothing", () => {
+    const onSubmit = vi.fn();
+    const h = render(ticket({ onSubmit, origin: "agent" }));
+    click(h.find("[data-fancy-trading-ticket-submit]"));
+    const doc = h.container.ownerDocument;
+    act(() => void doc.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+    expect(doc.body.querySelector("[data-fancy-trading-approval]")).toBeNull();
+    expect(onSubmit).not.toHaveBeenCalled();
     h.unmount();
   });
 

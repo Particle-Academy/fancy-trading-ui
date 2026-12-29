@@ -216,7 +216,6 @@ const ALLOWED: Array<[file: string, literal: RegExp, why: string]> = [
   ["chrome/ModeMarker.tsx", /forcedStyles\("#[0-9a-f]{6}", "#[0-9a-f]{6}"\)/g, "a safety device: live must never be themed to look like sim"],
   ["chart/engine.ts", /export const (?:LIGHT|DARK)_THEME: ChartTheme = \{[\s\S]*?\};/g, "the fallbacks theme-tokens.ts applies the tokens over"],
   ["direction.ts", /text-(?:sky|orange)-\d+/g, "the colour-blind-safe pair, chosen for its two hues"],
-  ["surfaces/ticket/OrderTicket.tsx", /bg-black\/50/g, "a modal scrim, literal in react-fancy's Modal too"],
   ["chart/theme-tokens.ts", /"#(?:000|fff)"/g, "the canvas probe's two reference colours"],
 ];
 
